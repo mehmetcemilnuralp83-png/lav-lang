@@ -1,0 +1,5 @@
+# İlk Lav programımız
+fiyat = 50
+adet = 3
+yaz "Toplam tutar:"
+yaz fiyat * adet

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><title>Lav — İlk web sayfası</title></head>
+<body>
+  <h1>Lav çalışıyor</h1>
+  <?lav fiyat = 50
+        adet = 3 ?>
+  <p>Toplam: <strong><?lav yaz fiyat * adet ?></strong></p>
+  <p>Metin örneği: <?lav yaz "<Merhaba & dünya>" ?></p>
+</body>
+</html>

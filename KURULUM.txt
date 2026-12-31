@@ -1,0 +1,22 @@
+Lav 0.2.0 — Windows x64
+
+1. Başlat menüsünde “Lav Web Örneği”ni aç.
+2. Açılan pencereyi açık bırak ve tarayıcıda şu adresi aç:
+   http://127.0.0.1:8080/
+3. Durdurmak için sunucu penceresinde Ctrl+C tuşlarına bas.
+
+8080 kullanımdaysa ikinci bir örnek açma. Çalışan Lav örneğinin
+penceresini bul; başka bir uygulamanın sürecini kapatma.
+
+Varsayılan kurulum dizini: %LOCALAPPDATA%\Programs\Lav
+site.lav dosyasının bir kopyasını kendi proje klasörüne alarak düzenle.
+.lav dosyalarını UTF-8 olarak kaydet. Sunucu başlangıçta dosyayı okur;
+değişikliklerden sonra yeniden başlat.
+
+Farklı bir siteyi PowerShell'den başlatmak için (varsayılan kurulum yolu):
+    & "$env:LOCALAPPDATA\Programs\Lav\lav.exe" --web "C:\projem\site.lav"
+
+Bu sürüm yalnızca yerel geliştirme içindir. İnternete açık üretim
+sunucusu, form, oturum veya veritabanı desteği yoktur.
+
+Kaldırmak için Windows Ayarları > Uygulamalar > Yüklü uygulamalar > Lav.

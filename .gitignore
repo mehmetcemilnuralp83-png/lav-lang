@@ -1,0 +1,7 @@
+/dagitim/
+/lav.exe
+/.test.*/
+/.webtest-*/
+*.log
+.env
+.env.*

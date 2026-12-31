@@ -1,0 +1,39 @@
+name: Windows x64
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Lav derle
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'fasmw17335.zip'
+          $tool = Join-Path $env:RUNNER_TEMP 'lav-fasm'
+          Invoke-WebRequest -Uri 'https://flatassembler.net/fasmw17335.zip' -OutFile $zip
+          $expected = '8ef871b369638f63d2df475a64e9f574da06b601db5a3fcb8c12654b7bcf5e81'
+          if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) { throw 'FASM SHA-256 tutmuyor.' }
+          Expand-Archive -LiteralPath $zip -DestinationPath $tool
+          $env:INCLUDE = Join-Path $tool 'INCLUDE'
+          & (Join-Path $tool 'FASM.EXE') lav.asm lav.exe
+          if ($LASTEXITCODE -ne 0) { throw "FASM: $LASTEXITCODE" }
+      - name: Dil testleri
+        shell: bash
+        run: |
+          bash test.sh metin
+          bash test.sh hesap
+      - name: Yerel HTTP testleri
+        shell: pwsh
+        run: ./test-web.ps1

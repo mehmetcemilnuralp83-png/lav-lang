@@ -1,0 +1,45 @@
+Lav 0.2 — Windows x64
+
+Yerel web önizlemesi (PowerShell; herhangi bir klasörden):
+    & "$env:USERPROFILE\Lav\lav.exe" --web "$env:USERPROFILE\Lav\site.lav"
+Alternatif (yalnız Komut İstemi / CMD için):
+    cd /d "%USERPROFILE%\Lav"
+    lav.exe --web site.lav
+Tarayıcıda http://127.0.0.1:8080/ adresini açın. Ctrl+C ile durdurun.
+site.lav düzenlenince sunucuyu yeniden başlatın. HTML olduğu gibi gider;
+<?lav ... ?> içindeki komutlar her ana sayfa isteğinde sunucuda çalışır.
+Değişkenler aynı sayfanın blokları arasında kalır, yeni istekte sıfırlanır.
+"yaz" çıktısı HTML metni olarak kaçırılır. Dinamik çıktıyı betik, stil veya
+URL bağlamında kullanmayın; bu bağlamlar henüz desteklenmiyor.
+Bu sürüm yalnızca 127.0.0.1'de GET / sunar; genel ağa açılacak sunucu değildir.
+Form, oturum ve veritabanı desteği henüz yoktur.
+
+Dil komutlarını terminalde denemek için (CMD):
+    cd /d "%USERPROFILE%\Lav"
+    lav.exe ornek.lav
+
+.lav dosyalarını UTF-8 olarak kaydedin. Her satırda bir komut yazılır.
+    fiyat = 50
+    adet = 3
+    yaz "Toplam tutar:"
+    yaz fiyat * adet
+
+"yaz" çift tırnak içindeki metni veya bir sayı ifadesini gösterir.
+Değişkenlere tam sayı atanır. Türkçe karakterli adlar kullanılabilir.
+Adlar büyük/küçük harfe duyarlıdır; "yaz" bir komuttur.
++ - * / ve parantez desteklenir. Bölme sıfıra doğru yuvarlanan tam sayı sonucunu verir.
+# işaretinden sonrası (bir metin tırnağının dışında) yorumdur.
+Tam sayı işlemleri 64 bit işaretlidir. Sınır aşılırsa program hata verir.
+Kaynak dosyası en fazla 64 KiB; en fazla 128 farklı değişken kullanılabilir.
+
+Kaynak kod: lav.asm. Çalıştırırken Python, başka bir yorumlayıcı
+veya derleyici gerekmez. Lav şu anda .lav dosyalarını yorumlar.
+
+Kaynak kodu yeniden derlemek için Windows Flat Assembler (FASM):
+    set "INCLUDE=C:\FASM\INCLUDE"
+    C:\FASM\FASM.EXE lav.asm lav.exe
+C:\FASM yerine Flat Assembler arşivini açtığınız klasörü kullanın.
+
+Git Bash ile testleri çalıştırmak için:
+    bash test.sh metin
+    bash test.sh hesap
