@@ -22,8 +22,13 @@ jobs:
         run: |
           $zip = Join-Path $env:RUNNER_TEMP 'fasmw17335.zip'
           $tool = Join-Path $env:RUNNER_TEMP 'lav-fasm'
-          Invoke-WebRequest -Uri 'https://flatassembler.net/fasmw17335.zip' -OutFile $zip
           $expected = '8ef871b369638f63d2df475a64e9f574da06b601db5a3fcb8c12654b7bcf5e81'
+          curl.exe --fail --silent --show-error --location --max-time 45 --tls-max 1.2 'https://flatassembler.net/fasmw17335.zip' --output $zip
+          if ($LASTEXITCODE -ne 0) {
+            # The pinned archive digest is mandatory before extraction, including this fallback.
+            curl.exe --fail --silent --show-error --max-time 45 'http://flatassembler.net/fasmw17335.zip' --output $zip
+            if ($LASTEXITCODE -ne 0) { throw 'FASM indirilemedi.' }
+          }
           if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) { throw 'FASM SHA-256 tutmuyor.' }
           Expand-Archive -LiteralPath $zip -DestinationPath $tool
           $env:INCLUDE = Join-Path $tool 'INCLUDE'
